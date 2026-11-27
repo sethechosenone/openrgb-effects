@@ -4,5 +4,9 @@ version = "1.0.0"
 edition = "2024"
 
 [dependencies]
-openrgb2 = "0.3.0"
+openrgb2 = "0.4.1"
 tokio = { version = "1.49.0", features = ["macros", "rt-multi-thread", "time"] }
+
+# Patched copy of openrgb2 that ignores unknown flag bits from newer OpenRGB servers
+[patch.crates-io]
+openrgb2 = { path = "vendor/openrgb2" }
